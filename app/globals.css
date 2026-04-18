@@ -1,0 +1,331 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for Theme */
+:root[data-theme='dark'],
+:root {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #0f0f0f;
+  --text-primary: #fafafa;
+  --text-secondary: #b0b0b0;
+  --border-color: rgba(212, 175, 55, 0.2);
+  --card-bg: rgba(25, 25, 25, 0.5);
+  --card-hover-bg: rgba(212, 175, 55, 0.1);
+}
+
+:root[data-theme='light'] {
+  --bg-primary: #fcfaf5;
+  --bg-secondary: #f3f0e8;
+  --text-primary: #222222;
+  --text-secondary: #555555;
+  --border-color: rgba(212, 175, 55, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --card-hover-bg: rgba(212, 175, 55, 0.15);
+}
+
+:root[data-theme='light'] .text-white {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme='light'] .text-gray-300 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='light'] .text-gray-400 {
+  color: var(--text-secondary) !important;
+}
+
+:root[data-theme='light'] .bg-black,
+:root[data-theme='light'] .bg-gray-900,
+:root[data-theme='light'] .bg-gray-800 {
+  background-color: var(--card-bg) !important;
+}
+
+:root[data-theme='light'] .bg-black\/40,
+:root[data-theme='light'] .bg-black\/50,
+:root[data-theme='light'] .bg-black\/60 {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+:root[data-theme='light'] .bg-gradient-to-b.from-dark.to-primary {
+  background-image: linear-gradient(to bottom, var(--bg-secondary), var(--bg-primary)) !important;
+}
+
+:root[data-theme='light'] .border-white\/10,
+:root[data-theme='light'] .border-gray-800 {
+  border-color: var(--border-color) !important;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 50%, var(--bg-secondary) 100%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Utility Classes */
+.container-custom {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-title {
+  @apply text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-center mb-4 tracking-tight;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+  @apply text-lg md:text-xl text-center max-w-3xl mx-auto mb-16 leading-relaxed;
+  color: var(--text-secondary);
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-600 bg-clip-text text-transparent font-bold;
+}
+
+.btn-primary {
+  @apply px-6 md:px-8 py-2.5 md:py-3 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black font-semibold rounded-lg hover:from-yellow-300 hover:to-yellow-500 transition-all duration-300 transform hover:scale-105 hover:shadow-lg shadow-md cursor-pointer text-sm md:text-base;
+}
+
+.btn-secondary {
+  @apply px-6 md:px-8 py-2.5 md:py-3 border-2 border-yellow-500 text-yellow-400 font-semibold rounded-lg hover:bg-yellow-500/20 hover:border-yellow-400 transition-all duration-300 cursor-pointer text-sm md:text-base;
+}
+
+.btn-light {
+  @apply px-6 md:px-8 py-2.5 md:py-3 backdrop-blur-sm text-white font-semibold rounded-lg transition-all duration-300 border text-sm md:text-base;
+  background-color: rgba(55, 65, 81, 0.5);
+  border-color: rgb(75, 85, 99);
+}
+
+.btn-light:hover {
+  background-color: rgba(75, 85, 99, 0.5);
+}
+
+:root[data-theme='light'] .btn-light {
+  color: var(--text-primary);
+  background-color: rgba(200, 200, 200, 0.3);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+:root[data-theme='light'] .btn-light:hover {
+  background-color: rgba(212, 175, 55, 0.15);
+}
+
+/* Premium Card Styles */
+.card-premium {
+  @apply backdrop-blur-sm border rounded-2xl transition-all duration-500;
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.card-premium:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3), 0 0 20px rgba(212, 175, 55, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6), 0 0 40px rgba(212, 175, 55, 0.3);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.6s ease-out;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #1a1a1a, #0f0f0f);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #a88520);
+  border-radius: 6px;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e8c547, #b89c35);
+}
+
+/* Selection color */
+::selection {
+  background-color: #d4af37;
+  color: #0f0f0f;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text enhancements */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif font-bold tracking-tight;
+}
+
+/* Light Theme Scrollbar */
+:root[data-theme='light'] ::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #f0f0f0, #e8e8e8);
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #d4af37, #a88520);
+  border-color: #f0f0f0;
+}
+
+:root[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e8c547, #b89c35);
+}
+
+/* Light Theme Selection */
+:root[data-theme='light'] ::selection {
+  background-color: #d4af37;
+  color: #1a1a1a;
+}
+
+/* Light Theme Text Colors */
+:root[data-theme='light'] {
+  --text-gray-300: #333333;
+  --text-gray-400: #666666;
+  --text-gray-500: #888888;
+}
+
+/* Light Theme Inputs & Form Elements */
+:root[data-theme='light'] input,
+:root[data-theme='light'] textarea,
+:root[data-theme='light'] select {
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+:root[data-theme='light'] input::placeholder,
+:root[data-theme='light'] textarea::placeholder {
+  color: #999999;
+}
+
+:root[data-theme='light'] input:focus,
+:root[data-theme='light'] textarea:focus,
+:root[data-theme='light'] select:focus {
+  border-color: #d4af37;
+  background-color: #ffffff;
+}
+
+/* Light Theme Border & Shadow */
+:root[data-theme='light'] .border-yellow-500\/20 {
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+:root[data-theme='light'] .border-gray-700 {
+  border-color: #e0e0e0;
+}
+
+p {
+  @apply text-gray-300 leading-relaxed;
+}
+
+/* Focus styles for accessibility */
+a:focus, button:focus {
+  @apply outline-none ring-2 ring-yellow-500 ring-offset-2 ring-offset-gray-900 rounded;
+}
+
+/* Backdrop blur support */
+@supports (backdrop-filter: blur(1px)) {
+  .backdrop-blur-enabled {
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* Selection color */
+::selection {
+  background-color: #d4af37;
+  color: #0f0f0f;
+}
